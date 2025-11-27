@@ -1,0 +1,65 @@
+{
+  "BoothName": "WWE Superstar Entrance",
+  "MonitorInputFolder": true,
+  "BatchProcessInputFolderOnStartup":  true,
+  "PrintTicket": true,
+  "MoveToOutputFolder": true,
+  "UploadToAzure": true,
+  "GetObsVideoClip": false,
+
+  "Filename": {
+    // If filename is not passed as paramter, we can look for the latest file in the folder.
+    "DefaultInputFolder": "C:\\Temp\\HotFolder",
+    "FilenamePattern": "*.*",
+    "OutputFolder": "C:\\Temp\\Output",
+    "PostfixOutputFolderWithBoothName": false,
+
+    "RenameSource": "LOCAL", // SERVER, LOCAL, DO_NOT_RENAME (local uses sqids)
+    "Local": {
+      // Extracts digits from the filename into a number then encodes back into a hashed string.
+      "Alphabet": "7P2TSU1AEQRHZ30NWKDGM6FY98VX4BLC5J",
+      "StartingNumber": 20240815100000,
+      "BoothIndex": 0 //0-9
+    },
+
+    // NOT USED FOR SUPERSTAR ENTRANCE
+    "Server": {
+      "Url": "http://192.168.42.4",
+      "ApiKey": null,
+      "ConventionId": null
+    }
+  },
+
+  "Ticket": {
+    "PrinterUrl": "http://192.168.42.66",
+    "TemplateFile": "C:\\Temp\\ffn24-wwe.xml", // {0} = AppDomain.CurrentDomain.BaseDirectory
+
+    "DefaultContent": {
+      "Convention": "Fanatics Fest NYC", // {0}
+      "DownloadSite": "https://ffn24-wwe.epo.io", // {1}
+      "Session": "WWE Superstar Entrance", // {2}
+      "FileAccessCode": "ABCD-1234", // {3}
+      "Booth": "<Booth>", // {4}
+      "Photographer": "<Photographer>", // {5}
+      "DateTaken": "July 4, 2024", // {6}
+      "TimeTaken": "12:01 PM", // {7}
+      "FileName": "ABCD-1234.mp4" // {8}
+    }
+  },
+
+  "AzureBlob": {
+    "ConnectionString": "REPLACE_WITH_BLOB_CONNECTION_STRING",
+    "Container": "digital-download",
+    "Folder": "ffn24-wwe"
+  },
+
+  // Get video clip from OBS
+  // NOT USED FOR SUPERSTAR ENTRANCE
+  "Obs": {
+    "Url": "ws://127.0.0.1:4444",
+    "Password": null,
+    "Timeout": 5000,
+
+    "ReplayBufferPath": "C:\\Users\\brant\\Videos\\Obs\\",
+    "ReplayBufferDelay": 3000
+  }
